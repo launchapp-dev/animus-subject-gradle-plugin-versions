@@ -1,0 +1,49 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-gradle-plugin-versions"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Gradle Plugin Portal versions subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-gradle-plugin-versions"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "gradle.plugin.version/list",
+  "gradle.plugin.version/get",
+  "gradle.plugin.version/schema",
+  "health/check",
+]
+subject_kinds = ["gradle.plugin.version"]
+
+[[env]]
+key = "GRADLE_PLUGIN_ID"
+description = "Gradle plugin id, for example com.github.ben-manes.versions."
+required = true
+
+[[env]]
+key = "GRADLE_PLUGIN_PORTAL_M2_URL"
+description = "Optional Gradle Plugin Portal Maven2 base URL. Defaults to https://plugins.gradle.org/m2."
+required = false
+
+[[env]]
+key = "GRADLE_PLUGIN_VERSION"
+description = "Optional local plugin version filter."
+required = false
+
+[[env]]
+key = "GRADLE_PLUGIN_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
+
+[[env]]
+key = "GRADLE_PLUGIN_LIMIT"
+description = "Optional list page size from 1 to 500. Defaults to 100."
+required = false
